@@ -4,7 +4,7 @@ const projects=[
 {name:"Central Park MERR",url:"https://centralpark-merr.com",image:"public/images/projects/central-park-merr.jpg",alt:"Rumah Central Park MERR"},
 {name:"Pantai Mentari",url:"https://pantai-mentari.vercel.app",image:"public/images/projects/pantai-mentari.webp",alt:"Hunian di Pantai Mentari"},
 {name:"Grand Sunrise",url:"https://grand-sunrise.vercel.app",image:"https://sikumbang.tapera.go.id/public/upload/1648094311650-7201fc3c-5b10-4f58-856d-57a0ac40a54c.jpeg",alt:"Contoh rumah Grand Sunrise"},
-{name:"Astha Prambanan",url:"https://astha-prambanan.vercel.app",image:"../astha/astha-8.jpg",alt:"Foto proyek Astha Prambanan"},
+{name:"Astha Prambanan",url:"https://astha-prambanan.vercel.app",image:"public/images/projects/astha-prambanan.jpg",alt:"Foto proyek Astha Prambanan"},
 {name:"Harvest Link",url:"https://harvest-link.vercel.app",image:"https://cdn.scalev.id/Image/vgBxD-v3MFsYmW5YH251U15FaAjazBALAJOHJLXzdVk/1731612923129-BW_KAWASAN_LEBAR_7__ALLEY.webp",alt:"Kawasan rumah Harvest Link"},
 {name:"Verdant Grove, Malang",url:"https://verdantgrovemalang.com",image:"public/images/projects/verdant-grove.jpg",alt:"Rumah Verdant Grove Malang"}
 ];
