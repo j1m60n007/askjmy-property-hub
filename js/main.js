@@ -11,7 +11,7 @@ const projects=[
 const grid=document.getElementById("project-grid");
 grid.innerHTML=projects.map(p=>`<article class="project-card">
 ${p.image?`<a class="project-lightbox" href="${p.image}"><img class="project-image" src="${p.image}" alt="${p.alt}" loading="lazy" decoding="async"></a>`:`<div class="project-image placeholder" role="img" aria-label="${p.alt}">Foto proyek menyusul</div>`}
-<div class="project-info"><h3>${p.name}</h3><a class="project-link" href="${p.url}" target="_blank" rel="noopener">Kunjungi Website Proyek <span>↗</span></a><a class="project-link" href="https://wa.me/6285106895888?text=${encodeURIComponent("Halo, saya ingin bertanya mengenai proyek "+p.name+". Mohon informasinya.")}">Tanya via WhatsApp <span>→</span></a></div></article>`).join("");
+<div class="project-info"><h3>${p.name}</h3><a class="project-link" href="${p.url}" target="_blank" rel="noopener">Visit Website <span>↗</span></a><a class="project-link" href="https://wa.me/6285106895888?text=${encodeURIComponent("Halo, saya ingin bertanya mengenai proyek "+p.name+". Mohon informasinya.")}">Tanya via WhatsApp <span>→</span></a></div></article>`).join("");
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
