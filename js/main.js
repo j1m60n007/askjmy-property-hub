@@ -6,7 +6,9 @@ const projects=[
 {name:"Grand Sunrise",url:"https://grand-sunrise.vercel.app",image:"https://sikumbang.tapera.go.id/public/upload/1648094311650-7201fc3c-5b10-4f58-856d-57a0ac40a54c.jpeg",alt:"Contoh rumah Grand Sunrise"},
 {name:"Astha Prambanan",url:"https://astha-prambanan.vercel.app",image:"public/images/projects/astha-prambanan.jpg",alt:"Foto proyek Astha Prambanan"},
 {name:"Harvest Link",url:"https://harvest-link.vercel.app",image:"https://cdn.scalev.id/Image/vgBxD-v3MFsYmW5YH251U15FaAjazBALAJOHJLXzdVk/1731612923129-BW_KAWASAN_LEBAR_7__ALLEY.webp",alt:"Kawasan rumah Harvest Link"},
-{name:"Verdant Grove, Malang",url:"https://verdantgrovemalang.com",image:"public/images/projects/verdant-grove.jpg",alt:"Rumah Verdant Grove Malang"}
+{name:"Verdant Grove, Malang",url:"https://verdantgrovemalang.com",image:"public/images/projects/verdant-grove.jpg",alt:"Rumah Verdant Grove Malang"},
+{name:"CitraLand Surabaya",url:"https://citralandsurabaya.vercel.app",image:"public/images/projects/citraland-surabaya.webp",alt:"Fasad Cluster Eastwood CitraLand Surabaya"},
+{name:"CitraLand Utara",url:"https://citralandsurabaya.vercel.app/clusters/citraland-utara/",image:"public/images/projects/citraland-utara.webp",alt:"Cluster CitraLand Utara"}
 ];
 const grid=document.getElementById("project-grid");
 grid.innerHTML=projects.map(p=>`<article class="project-card">
