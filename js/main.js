@@ -25,3 +25,41 @@ document.querySelectorAll(".project-lightbox").forEach(a=>{a.addEventListener("c
 closeBtn.addEventListener("click",closeLightbox);
 lightbox.addEventListener("click",e=>{e.target===lightbox&&closeLightbox();});
 document.addEventListener("keydown",e=>{e.key==="Escape"&&lightbox.classList.contains("open")&&closeLightbox();});
+
+const facade = document.querySelector("[data-facade-frames]");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+if (facade && "IntersectionObserver" in window && !reducedMotion.matches) {
+  const reel = document.createElement("div");
+  reel.className = "second-facade-reel";
+  reel.setAttribute("aria-hidden", "true");
+
+  let framesReady;
+  let isVisible = false;
+  const observer = new IntersectionObserver(async entries => {
+    const entry = entries[entries.length - 1];
+    isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+    if (!isVisible) return;
+
+    framesReady ??= Promise.all(facade.dataset.facadeFrames.trim().split(/\s+/).map(source => {
+      const frame = new Image();
+      frame.alt = "";
+      frame.src = source;
+      reel.append(frame);
+      return frame.decode();
+    })).then(() => true, () => false);
+
+    if (!(await framesReady) || reducedMotion.matches) {
+      observer.disconnect();
+      return;
+    }
+    if (!isVisible || reel.isConnected) return;
+
+    observer.disconnect();
+    reel.addEventListener("animationend", () => reel.remove(), { once: true });
+    facade.append(reel);
+    reel.classList.add("is-playing");
+  }, { threshold: 0.35 });
+
+  observer.observe(facade);
+}

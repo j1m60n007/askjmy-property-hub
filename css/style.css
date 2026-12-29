@@ -142,6 +142,41 @@
 .second-text small{display:block;margin-top:10px;color:#5c686b;font-size:12px}
 .second-photos{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:140px 140px;gap:10px}
 .second-photos img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:14px}
-.second-photos img:first-child{grid-row:span 2}
+.second-facade {
+  position: relative;
+  grid-row: span 2;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.second-facade-reel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  visibility: hidden;
+}
+.second-facade-reel img {
+  flex: 0 0 100%;
+  min-width: 0;
+  border-radius: 0;
+}
+.second-facade-reel.is-playing {
+  visibility: visible;
+  animation: second-facades-pass 2.85s both;
+}
+@keyframes second-facades-pass {
+  0% { transform: translateX(100%); }
+  8%, 17% { transform: translateX(0); }
+  25%, 34% { transform: translateX(-100%); }
+  42%, 51% { transform: translateX(-200%); }
+  59%, 68% { transform: translateX(-300%); }
+  76%, 85% { transform: translateX(-400%); }
+  100% { transform: translateX(-500%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .second-facade-reel.is-playing {
+    visibility: hidden;
+    animation: none;
+  }
+}
 .second-card:hover .second-btn{background:#294650}
 @media(max-width:760px){.second-card{grid-template-columns:1fr;gap:20px;padding:22px}.second-photos{grid-template-rows:100px 100px}}
