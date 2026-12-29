@@ -138,6 +138,37 @@
 .second-card h2{font:600 clamp(28px,3vw,38px)/1.2 'Playfair Display',serif;margin:0 0 12px}
 .second-card .eyebrow{color:#7a623c;font-size:12px}
 .second-text p{line-height:1.6}
+.second-typing.is-typing {
+  display: grid;
+}
+.second-typing.is-typing > span {
+  grid-area: 1 / 1;
+}
+.second-typing.is-typing > span:first-child {
+  opacity: 0;
+}
+.second-typing-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.second-typing-letter {
+  animation: second-type-letter 1ms steps(1, end) var(--typing-delay) both;
+}
+@keyframes second-type-letter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .second-typing.is-typing > span:first-child {
+    opacity: 1;
+  }
+  .second-typing.is-typing > [aria-hidden="true"] {
+    display: none;
+  }
+  .second-typing-letter {
+    animation: none;
+  }
+}
 .second-btn{display:inline-block;margin-top:8px;padding:14px 26px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:14px}
 .second-text small{display:block;margin-top:10px;color:#5c686b;font-size:12px}
 .second-photos{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:140px 140px;gap:10px}

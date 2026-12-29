@@ -63,3 +63,46 @@ if (facade && "IntersectionObserver" in window && !reducedMotion.matches) {
 
   observer.observe(facade);
 }
+
+const typingLine = document.querySelector(".second-typing");
+
+if (typingLine && "IntersectionObserver" in window && !reducedMotion.matches) {
+  const typingObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < 0.6) return;
+    typingObserver.disconnect();
+    if (reducedMotion.matches) return;
+
+    const copy = document.createElement("span");
+    copy.setAttribute("aria-hidden", "true");
+    let delay = 0;
+    let lastLetter;
+
+    for (const word of typingLine.textContent.trim().split(/\s+/)) {
+      if (lastLetter) copy.append(" ");
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "second-typing-word";
+      for (const character of word) {
+        const letter = document.createElement("span");
+        letter.className = "second-typing-letter";
+        letter.textContent = character;
+        letter.style.setProperty("--typing-delay", `${delay}ms`);
+        wordSpan.append(letter);
+        lastLetter = letter;
+        delay += 44;
+      }
+      copy.append(wordSpan);
+    }
+    if (!lastLetter) return;
+
+    const finish = () => {
+      copy.remove();
+      typingLine.classList.remove("is-typing");
+    };
+    lastLetter.addEventListener("animationend", finish, { once: true });
+    lastLetter.addEventListener("animationcancel", finish, { once: true });
+    typingLine.append(copy);
+    typingLine.classList.add("is-typing");
+  }, { threshold: 0.6 });
+
+  typingObserver.observe(typingLine);
+}
