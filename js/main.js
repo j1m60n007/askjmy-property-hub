@@ -37,7 +37,7 @@ lightbox.addEventListener("click",e=>{e.target===lightbox&&closeLightbox();});
 document.addEventListener("keydown",e=>{e.key==="Escape"&&lightbox.classList.contains("open")&&closeLightbox();});
 
 // Reverse each effect from its current position, including mid-animation.
-function setupSecondHome() {
+function setupLegacySecondHome() {
   const line = document.querySelector('.second-typing');
   const facade = document.querySelector('[data-facade-frames]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -137,5 +137,43 @@ function setupSecondHome() {
     }).catch(() => reel.remove());
   }, {rootMargin:'850px 0px'});
   preload.observe(facade);
+}
+
+// Intro text only: reveal the original card after 4.5 seconds, then run legacy effects.
+function setupSecondHome() {
+  const wrap = document.querySelector('.second-wrap');
+  const card = wrap?.querySelector('.second-card');
+  const intro = wrap?.querySelector('.kinetic-intro');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!intro || !card || !window.IntersectionObserver || motion.matches) return;
+  let legacyStarted = false;
+  const startLegacy = () => { if (!legacyStarted && !motion.matches) { legacyStarted = true; setupLegacySecondHome(); } };
+  const revealCard = () => { wrap.classList.remove('kinetic-ready','kinetic-playing','kinetic-reveal'); startLegacy(); };
+  let timer = 0, cleanupTimer = 0, finished = false, started = false;
+  const finish = (immediate = false) => {
+    if (finished && !immediate) return;
+    finished = true;
+    observer.disconnect();
+    clearTimeout(timer);
+    clearTimeout(cleanupTimer);
+    if (immediate) {
+      revealCard();
+      return;
+    }
+    wrap.classList.add('kinetic-reveal');
+    cleanupTimer = setTimeout(revealCard, 280);
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .25 || started || finished) return;
+    started = true;
+    observer.disconnect();
+    wrap.classList.add('kinetic-playing');
+    timer = setTimeout(finish, 4500);
+  }, {threshold:[0,.25]});
+  wrap.classList.add('kinetic-ready');
+  observer.observe(wrap);
+  card.addEventListener('focus', () => finish(true), {once:true});
+  card.addEventListener('pointerdown', () => finish(true), {once:true});
+  motion.addEventListener('change', () => { if (motion.matches) finish(true); });
 }
 setupSecondHome();

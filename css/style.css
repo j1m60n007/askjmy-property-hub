@@ -187,3 +187,34 @@
 .second-card:hover .second-btn{background:#294650}
 @media(max-width:760px){.second-card{grid-template-columns:1fr;gap:20px;padding:22px}.second-photos{grid-template-rows:100px 100px}}
 
+
+/* Bold Kinetic Typography — intro over the unchanged listing card. */
+.second-wrap{position:relative;max-width:1080px;margin:0 auto;isolation:isolate}
+.kinetic-intro{display:none;position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:20px;background:#eae3d5;color:#202d26;pointer-events:none}
+.second-wrap.kinetic-ready .kinetic-intro{display:block}
+.kinetic-inner{position:absolute;inset:0;padding:clamp(20px,4vw,46px);display:flex;flex-direction:column;justify-content:center}
+.kinetic-inner::before{content:"RUMAH";position:absolute;left:clamp(8px,2vw,25px);top:50%;transform:translateY(-50%);font:700 clamp(68px,14vw,180px)/1 "DM Sans",Arial,sans-serif;letter-spacing:-.085em;white-space:nowrap;color:#dcd3c2;pointer-events:none}
+.kinetic-label{position:absolute;top:clamp(16px,3vw,34px);left:clamp(20px,4vw,46px);margin:0;color:#655b48;font:700 10px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.19em}
+.kinetic-words{position:relative;display:grid;width:100%}
+.kinetic-frame{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font:700 clamp(32px,5.5vw,72px)/.94 "DM Sans",Arial,sans-serif;letter-spacing:-.06em;transform:translateX(12%);opacity:0}
+.kinetic-frame span{display:block;white-space:nowrap}
+.kinetic-frame span+span{color:#43604d;margin-top:.08em}
+.kinetic-frame:first-child{opacity:1;transform:none}
+.kinetic-arrow{position:absolute;bottom:clamp(16px,3vw,30px);right:clamp(20px,4vw,46px);font:400 clamp(28px,4.5vw,64px)/1 Arial,sans-serif;color:#202d26}
+.kinetic-playing .kinetic-frame{animation:kinetic-sweep 1.5s cubic-bezier(.2,.75,.25,1) both}
+.kinetic-playing .kinetic-frame:nth-child(2){animation-delay:1.5s}
+.kinetic-playing .kinetic-frame:nth-child(3){animation-delay:3s}
+.kinetic-reveal .kinetic-intro{opacity:0;transition:opacity .28s ease-out}
+@keyframes kinetic-sweep{
+  0%{opacity:0;transform:translateX(12%)}
+  14%,85%{opacity:1;transform:translateX(0)}
+  100%{opacity:0;transform:translateX(-8%)}
+}
+@media(max-width:760px){
+ .kinetic-frame{font-size:clamp(29px,8.5vw,60px)}
+ .kinetic-inner::before{font-size:clamp(60px,17vw,125px)}
+ .kinetic-inner{padding:20px}
+ .kinetic-label{left:20px;top:22px;letter-spacing:.12em}
+ .kinetic-arrow{right:20px;bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){.second-wrap.kinetic-ready .kinetic-intro{display:none}}
