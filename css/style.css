@@ -149,13 +149,6 @@
   display: inline-block;
   white-space: nowrap;
 }
-.second-typing-letter {
-  animation: second-type-letter 1ms steps(1, end) var(--typing-delay) both;
-}
-@keyframes second-type-letter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
   .second-typing.is-typing > span:first-child {
     opacity: 1;
@@ -188,24 +181,8 @@
   min-width: 0;
   border-radius: 0;
 }
-.second-facade-reel.is-playing {
-  visibility: visible;
-  animation: second-facades-pass 2.85s both;
-}
-@keyframes second-facades-pass {
-  0% { transform: translateX(100%); }
-  8%, 17% { transform: translateX(0); }
-  25%, 34% { transform: translateX(-100%); }
-  42%, 51% { transform: translateX(-200%); }
-  59%, 68% { transform: translateX(-300%); }
-  76%, 85% { transform: translateX(-400%); }
-  100% { transform: translateX(-500%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .second-facade-reel.is-playing {
-    visibility: hidden;
-    animation: none;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .second-facade-reel { visibility: visible; transform: translateX(100%); }
 }
 .second-card:hover .second-btn{background:#294650}
 @media(max-width:760px){.second-card{grid-template-columns:1fr;gap:20px;padding:22px}.second-photos{grid-template-rows:100px 100px}}

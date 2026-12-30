@@ -1,6 +1,7 @@
 const projects=[
 {name:"CitraLand Surabaya",url:"https://citralandsurabaya.vercel.app",image:"public/images/projects/citraland-surabaya.webp",alt:"Fasad Cluster Eastwood CitraLand Surabaya"},
-{name:"Amesta Living",url:"https://amestaliving.com",image:"https://www.amestaliving.com/wp-content/uploads/2024/05/rumah-contoh-merra-severa-di-amesta-living.avif",alt:"Rumah contoh Merra dan Severa di Amesta Living"},
+{name:"Wisata Bukit Mas",url:"https://wisatabukitmas.vercel.app/",image:"https://wisatabukitmas.vercel.app/public/images/hero/chester-senja-1672.avif",alt:"Hunian Chester di Wisata Bukit Mas saat senja"},
+{name:"Amesta Living",url:"https://amestaliving.com",image:"https://www.amestaliving.com/wp-content/uploads/amesta-home/assets/hero-avana.webp",alt:"Render fasad Cluster Avana di Amesta Living Surabaya Timur"},
 {name:"Puri Galaxy",url:"https://puri-galaxy.com",image:"public/images/projects/puri-galaxy.jpg",alt:"Jasmine Court di Puri Galaxy"},
 {name:"Central Park MERR",url:"https://centralpark-merr.com",image:"public/images/projects/central-park-merr.jpg",alt:"Rumah Central Park MERR"},
 {name:"Pantai Mentari",url:"https://pantai-mentari.vercel.app",image:"public/images/projects/pantai-mentari.webp",alt:"Hunian di Pantai Mentari"},
@@ -35,83 +36,106 @@ closeBtn.addEventListener("click",closeLightbox);
 lightbox.addEventListener("click",e=>{e.target===lightbox&&closeLightbox();});
 document.addEventListener("keydown",e=>{e.key==="Escape"&&lightbox.classList.contains("open")&&closeLightbox();});
 
-const facade = document.querySelector("[data-facade-frames]");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+// Reverse each effect from its current position, including mid-animation.
+function setupSecondHome() {
+  const line = document.querySelector('.second-typing');
+  const facade = document.querySelector('[data-facade-frames]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!line || !facade || !window.IntersectionObserver) return;
 
-if (facade && "IntersectionObserver" in window && !reducedMotion.matches) {
-  const reel = document.createElement("div");
-  reel.className = "second-facade-reel";
-  reel.setAttribute("aria-hidden", "true");
-
-  let framesReady;
-  let isVisible = false;
-  const observer = new IntersectionObserver(async entries => {
-    const entry = entries[entries.length - 1];
-    isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
-    if (!isVisible) return;
-
-    framesReady ??= Promise.all(facade.dataset.facadeFrames.trim().split(/\s+/).map(source => {
-      const frame = new Image();
-      frame.alt = "";
-      frame.src = source;
-      reel.append(frame);
-      return frame.decode();
-    })).then(() => true, () => false);
-
-    if (!(await framesReady) || reducedMotion.matches) {
-      observer.disconnect();
-      return;
+  let lastY = scrollY;
+  let direction = 1;
+  const effects = [];
+  const copy = document.createElement('span');
+  copy.setAttribute('aria-hidden', 'true');
+  const letters = [];
+  for (const word of line.textContent.trim().split(/\s+/)) {
+    if (letters.length) copy.append(' ');
+    const group = document.createElement('span');
+    group.className = 'second-typing-word';
+    for (const char of word) {
+      const letter = document.createElement('span');
+      letter.textContent = char;
+      group.append(letter);
+      letters.push(letter);
     }
-    if (!isVisible || reel.isConnected) return;
+    copy.append(group);
+  }
+  line.append(copy);
+  line.classList.add('is-typing');
 
-    observer.disconnect();
-    reel.addEventListener("animationend", () => reel.remove(), { once: true });
-    facade.append(reel);
-    reel.classList.add("is-playing");
-  }, { threshold: 0.35 });
-
-  observer.observe(facade);
-}
-
-const typingLine = document.querySelector(".second-typing");
-
-if (typingLine && "IntersectionObserver" in window && !reducedMotion.matches) {
-  const typingObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < 0.6) return;
-    typingObserver.disconnect();
-    if (reducedMotion.matches) return;
-
-    const copy = document.createElement("span");
-    copy.setAttribute("aria-hidden", "true");
-    let delay = 0;
-    let lastLetter;
-
-    for (const word of typingLine.textContent.trim().split(/\s+/)) {
-      if (lastLetter) copy.append(" ");
-      const wordSpan = document.createElement("span");
-      wordSpan.className = "second-typing-word";
-      for (const character of word) {
-        const letter = document.createElement("span");
-        letter.className = "second-typing-letter";
-        letter.textContent = character;
-        letter.style.setProperty("--typing-delay", `${delay}ms`);
-        wordSpan.append(letter);
-        lastLetter = letter;
-        delay += 44;
-      }
-      copy.append(wordSpan);
+  function effect(element, duration, render) {
+    let position = 0, frame = 0, time = 0, active = false;
+    function tick(now) {
+      frame = 0;
+      position = Math.min(1, Math.max(0, position + direction * Math.max(0, now - time) / duration));
+      time = now;
+      render(position);
+      if (direction > 0 ? position < 1 : position > 0) frame = requestAnimationFrame(tick);
     }
-    if (!lastLetter) return;
+    function play() {
+      if (!active || reduced.matches || frame) return;
+      time = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    effects.push(play);
+    function refresh() {
+      const rect = element.getBoundingClientRect();
+      const portion = (Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top)) / Math.max(1, Math.min(innerHeight, rect.height));
+      active = portion >= 0.35;
+      if (active && !reduced.matches) { play(); return; }
+      cancelAnimationFrame(frame);
+      frame = 0;
+      position = reduced.matches || rect.top < 0 ? 1 : 0;
+      render(position);
+    }
+    refresh();
+    new IntersectionObserver(refresh, {threshold:[0,0.35,1]}).observe(element);
+    reduced.addEventListener('change', refresh);
+    window.addEventListener('resize', refresh);
+  }
 
-    const finish = () => {
-      copy.remove();
-      typingLine.classList.remove("is-typing");
-    };
-    lastLetter.addEventListener("animationend", finish, { once: true });
-    lastLetter.addEventListener("animationcancel", finish, { once: true });
-    typingLine.append(copy);
-    typingLine.classList.add("is-typing");
-  }, { threshold: 0.6 });
+  let shown = -1;
+  effect(line, letters.length * 44, progress => {
+    const n = Math.round(progress * letters.length);
+    if (n === shown) return;
+    letters.forEach((letter, i) => letter.style.opacity = i < n ? '1' : '0');
+    shown = n;
+  });
 
-  typingObserver.observe(typingLine);
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - lastY) < 3) return;
+    const next = scrollY > lastY ? 1 : -1;
+    lastY = scrollY;
+    if (direction === next) return;
+    direction = next;
+    effects.forEach(play => play());
+  }, {passive:true});
+
+  const preload = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    preload.disconnect();
+    const reel = document.createElement('div');
+    reel.className = 'second-facade-reel';
+    reel.setAttribute('aria-hidden','true');
+    const frames = facade.dataset.facadeFrames.trim().split(/\s+/).map(src => {
+      const photo = new Image();
+      photo.alt = '';
+      photo.src = src;
+      reel.append(photo);
+      return photo.decode();
+    });
+    Promise.all(frames).then(() => {
+      facade.append(reel);
+      effect(facade, 2850, progress => {
+        const step = progress * (frames.length + 1);
+        const index = Math.floor(step);
+        const t = Math.min(1, (step - index) * 2);
+        const offset = 1 - index - t*t*(3 - 2*t);
+        reel.style.transform = 'translateX(' + offset * 100 + '%)';
+      });
+    }).catch(() => reel.remove());
+  }, {rootMargin:'850px 0px'});
+  preload.observe(facade);
 }
+setupSecondHome();
