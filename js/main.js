@@ -1,6 +1,6 @@
 const projects=[
 {name:"CitraLand Surabaya",url:"https://citralandsurabaya.vercel.app",image:"public/images/projects/citraland-surabaya.webp",alt:"Fasad Cluster Eastwood CitraLand Surabaya"},
-{name:"Wisata Bukit Mas",url:"https://wisatabukitmas.vercel.app/",image:"https://wisatabukitmas.vercel.app/public/images/hero/chester-senja-1672.avif",alt:"Hunian Chester di Wisata Bukit Mas saat senja"},
+{name:"Wisata Bukit Mas",url:"https://wisatabukitmas.vercel.app/",image:"https://wisatabukitmas.vercel.app/public/images/exterior/finch-680.avif",alt:"Fasad tipe The Finch di Chester, Wisata Bukit Mas"},
 {name:"Amesta Living",url:"https://amestaliving.com",image:"https://www.amestaliving.com/wp-content/uploads/amesta-home/assets/hero-avana.webp",alt:"Render fasad Cluster Avana di Amesta Living Surabaya Timur"},
 {name:"Puri Galaxy",url:"https://puri-galaxy.com",image:"public/images/projects/puri-galaxy.jpg",alt:"Jasmine Court di Puri Galaxy"},
 {name:"Central Park MERR",url:"https://centralpark-merr.com",image:"public/images/projects/central-park-merr.jpg",alt:"Rumah Central Park MERR"},
@@ -9,7 +9,7 @@ const projects=[
 {name:"Astha Prambanan",url:"https://astha-prambanan.vercel.app",image:"public/images/projects/astha-prambanan.jpg",alt:"Foto proyek Astha Prambanan"},
 {name:"Harvest Link",url:"https://harvest-link.vercel.app",image:"https://cdn.scalev.id/Image/vgBxD-v3MFsYmW5YH251U15FaAjazBALAJOHJLXzdVk/1731612923129-BW_KAWASAN_LEBAR_7__ALLEY.webp",alt:"Kawasan rumah Harvest Link"},
 {name:"Verdant Grove, Malang",url:"https://verdantgrovemalang.com",image:"public/images/projects/verdant-grove.jpg",alt:"Rumah Verdant Grove Malang"},
-{name:"CitraLand Utara",url:"https://citralandsurabaya.vercel.app/citraland-utara/",image:"public/images/projects/citraland-utara.webp",alt:"Cluster CitraLand Utara"}
+{name:"CitraLand Utara",url:"https://citralandsurabaya.vercel.app/citraland-utara/",image:"https://citralandsurabaya.vercel.app/images/brosur/utara/aspen.webp",alt:"Fasad tipe Aspen di Palma Grandia, CitraLand Utara"}
 ];
 const grid=document.getElementById("project-grid");
 grid.innerHTML=projects.map((p,i)=>`<article class="project-card">
