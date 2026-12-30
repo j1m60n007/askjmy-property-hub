@@ -1,4 +1,5 @@
 const projects=[
+{name:"CitraLand Surabaya",url:"https://citralandsurabaya.vercel.app",image:"public/images/projects/citraland-surabaya.webp",alt:"Fasad Cluster Eastwood CitraLand Surabaya"},
 {name:"Amesta Living",url:"https://amestaliving.com",image:"https://www.amestaliving.com/wp-content/uploads/2024/05/rumah-contoh-merra-severa-di-amesta-living.avif",alt:"Rumah contoh Merra dan Severa di Amesta Living"},
 {name:"Puri Galaxy",url:"https://puri-galaxy.com",image:"public/images/projects/puri-galaxy.jpg",alt:"Jasmine Court di Puri Galaxy"},
 {name:"Central Park MERR",url:"https://centralpark-merr.com",image:"public/images/projects/central-park-merr.jpg",alt:"Rumah Central Park MERR"},
@@ -7,20 +8,28 @@ const projects=[
 {name:"Astha Prambanan",url:"https://astha-prambanan.vercel.app",image:"public/images/projects/astha-prambanan.jpg",alt:"Foto proyek Astha Prambanan"},
 {name:"Harvest Link",url:"https://harvest-link.vercel.app",image:"https://cdn.scalev.id/Image/vgBxD-v3MFsYmW5YH251U15FaAjazBALAJOHJLXzdVk/1731612923129-BW_KAWASAN_LEBAR_7__ALLEY.webp",alt:"Kawasan rumah Harvest Link"},
 {name:"Verdant Grove, Malang",url:"https://verdantgrovemalang.com",image:"public/images/projects/verdant-grove.jpg",alt:"Rumah Verdant Grove Malang"},
-{name:"CitraLand Surabaya",url:"https://citralandsurabaya.vercel.app",image:"public/images/projects/citraland-surabaya.webp",alt:"Fasad Cluster Eastwood CitraLand Surabaya"},
 {name:"CitraLand Utara",url:"https://citralandsurabaya.vercel.app/citraland-utara/",image:"public/images/projects/citraland-utara.webp",alt:"Cluster CitraLand Utara"}
 ];
 const grid=document.getElementById("project-grid");
-grid.innerHTML=projects.map(p=>`<article class="project-card">
-${p.image?`<a class="project-lightbox" href="${p.image}"><img class="project-image" src="${p.image}" alt="${p.alt}" loading="lazy" decoding="async"></a>`:`<div class="project-image placeholder" role="img" aria-label="${p.alt}">Foto proyek menyusul</div>`}
-<div class="project-info"><h3>${p.name}</h3><a class="project-link" href="${p.url}" target="_blank" rel="noopener">Visit Website <span>↗</span></a><a class="project-link" href="https://wa.me/6285106895888?text=${encodeURIComponent("Halo, saya ingin bertanya mengenai proyek "+p.name+". Mohon informasinya.")}">Tanya via WhatsApp <span>→</span></a></div></article>`).join("");
+grid.innerHTML=projects.map((p,i)=>`<article class="project-card">
+${p.image?`<a class="project-lightbox" aria-label="Perbesar foto ${p.name}" href="${p.image}"><img class="project-image" src="${p.image}" alt="${p.alt}" loading="${i<4?"eager":"lazy"}" decoding="async"></a>`:`<div class="project-image placeholder" role="img" aria-label="${p.alt}">Foto proyek menyusul</div>`}
+<div class="project-info">
+  <h3><a class="project-name" href="${p.url}" target="_blank" rel="noopener" aria-label="Lihat ${p.name} di tab baru">${p.name}&nbsp;<span aria-hidden="true">↗</span></a></h3>
+  <a class="project-wa" href="https://wa.me/6285106895888?text=${encodeURIComponent("Halo, saya ingin bertanya mengenai proyek "+p.name+". Mohon informasinya.")}" title="Tanya tentang ${p.name} via WhatsApp" aria-label="Tanya tentang ${p.name} via WhatsApp">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path fill-rule="evenodd" d="M12 1a11 11 0 0 0-9.55 16.46L1 23l5.67-1.49A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.74 16.65l-.36-.22-3.08.81.82-3-.24-.39A9 9 0 0 1 12 3Z"/>
+      <path d="M8.35 6.6c-.41 0-.74.12-1.05.46-.34.36-1.08 1.08-1.08 2.61 0 1.55 1.1 3.03 1.27 3.25.16.22 2.19 3.42 5.47 4.68 2.7 1.04 3.36.59 3.98.27.61-.32 1.57-1.07 1.77-1.92.21-.85.21-1.58.15-1.72-.07-.13-.27-.2-.57-.35l-2.53-1.19c-.32-.12-.55-.18-.78.18-.22.34-.95 1.2-1.15 1.42-.2.23-.39.25-.72.09a8.81 8.81 0 0 1-3.83-3.35c-.18-.3-.04-.48.12-.64.54-.54.91-1.02 1.03-1.32.1-.24.06-.44-.02-.61l-.91-2.17c-.15-.36-.32-.47-.64-.47Z" transform="translate(.8 1) scale(.91)"/>
+    </svg>
+  </a>
+</div></article>`).join("");
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}));
 document.getElementById("year").textContent=new Date().getFullYear();
 const lightbox=document.getElementById("lightbox"),lightboxImg=lightbox.querySelector(".lightbox-image"),closeBtn=lightbox.querySelector(".lightbox-close");
-function openLightbox(src,alt){lightboxImg.src=src;lightboxImg.alt=alt;lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");}
-function closeLightbox(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");}
+let previousFocus;
+function openLightbox(src,alt){previousFocus=document.activeElement;lightboxImg.src=src;lightboxImg.alt=alt;lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");closeBtn.focus({preventScroll:true});}
+function closeLightbox(){previousFocus?.focus({preventScroll:true});lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");}
 document.querySelectorAll(".project-lightbox").forEach(a=>{a.addEventListener("click",e=>{e.preventDefault();openLightbox(a.href,a.querySelector("img").alt);})});
 closeBtn.addEventListener("click",closeLightbox);
 lightbox.addEventListener("click",e=>{e.target===lightbox&&closeLightbox();});

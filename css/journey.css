@@ -1,0 +1,80 @@
+:root{--top:76px;--screen:100svh;--paper:#f8f5ed}
+html{scroll-padding-top:var(--top);overflow-anchor:none}
+body{background:var(--paper)}
+.site-header{position:fixed;z-index:20;height:var(--top);background:var(--paper);border-bottom:1px solid #16333114}
+.brand img{filter:none}
+.main-nav,.menu-toggle,.section-heading h2{color:#102e32}
+.nav-cta,.explore{background:#11353a;color:white;border:0}
+.explore{border-radius:2px;gap:28px;padding:13px 22px;font-size:15px}
+.explore span{font-size:20px;line-height:1}
+.explore:hover,.nav-cta:hover{background:#235258}
+.eyebrow{color:#745b34;font-size:11px;font-weight:700;letter-spacing:.22em}
+.journey{position:relative;z-index:2;pointer-events:none}
+.stage{position:sticky;top:0;height:var(--screen);overflow:hidden}
+.canvas{position:absolute;inset:var(--top) 0 0;overflow:hidden}
+.drawing,.window{position:absolute;inset:0;overflow:hidden}
+.drawing{background:url(../public/images/projects/citraland-surabaya.webp) center/cover;isolation:isolate;filter:grayscale(1) contrast(1.15) brightness(.98);mix-blend-mode:multiply;opacity:.76;mask-image:linear-gradient(90deg,transparent,black 32%)}
+.drawing:after{content:"";position:absolute;inset:0;background:inherit;filter:invert(1) blur(3px);mix-blend-mode:color-dodge}
+.window{clip-path:polygon(52% 41%,71% 15%,82% 30%,82% 22%,86% 22%,86% 35%,90% 41%,90% 87%,52% 87%)}
+.window img,.drawing{position:absolute;left:42%;width:58%;height:100%;object-fit:cover;transform:scale(1.16)}
+.invitation{position:absolute;left:6%;top:51%;transform:translateY(-50%);color:#102e32}
+.invitation h1{font:500 min(6.55vw,11svh)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.055em;margin:.26em 0 .5em}
+.invitation em{font-family:Georgia,serif;font-weight:400}
+.invitation a,.prompt{pointer-events:auto}
+.prompt{position:absolute;left:6%;bottom:30px;font-size:13px;letter-spacing:.04em;color:#25464b}
+.portfolio{padding-top:40px;overflow:clip}
+.project-lightbox{display:block;overflow:hidden}
+.project-card:first-child .project-image{transform:scale(1.16)}
+.project-link{color:#73592d;min-height:42px}
+.project-image{height:clamp(178px,16vw,320px)}
+.section-heading>p:last-child{color:#56574f}
+.floating-wa{background:#12614a}
+@media(max-width:850px) and (orientation:portrait){
+ :root{--top:64px}
+ .invitation{left:6%;top:calc(var(--top) + 4svh);transform:none}
+ .invitation h1{font-size:min(11.5vw,7svh)}
+ .explore{font-size:14px;padding:12px 18px}
+ .drawing,.window img{left:0;top:39%;width:100%;height:61%}
+ .drawing{mask-image:linear-gradient(transparent,black 26%)}
+ .window{clip-path:polygon(20% 64%,50% 47%,68% 57%,68% 52%,74% 52%,74% 60%,80% 64%,80% 93%,20% 93%)}
+ .prompt{bottom:18px;padding:7px 10px;background:#f8f5edf5;border-radius:24px;font-size:11px;left:4%}
+ .portfolio{padding-top:28px}
+ .project-image{height:clamp(220px,62vw,330px)}
+}
+@media(max-width:640px){.main-nav{color:white}.menu-toggle{border-color:#948469}.main-nav .nav-cta{background:#e4c991;color:#102e32}}
+@media(max-height:490px){:root{--top:52px}.prompt{display:none}.invitation{top:56%}.invitation h1{font-size:10svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-card:hover{transform:none}}
+@media(min-width:350px) and (max-width:640px){
+ .portfolio{padding-inline:16px}
+ .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .project-image{height:48vw}
+ .project-info{padding:12px 10px 6px}
+ .project-info h3{font-size:clamp(16px,4.1vw,20px);line-height:1.25;min-height:2.5em;margin:0 0 4px}
+ .project-link{font-size:12px;margin:0;padding:0;min-height:44px}
+}
+@media(min-width:641px){.main-nav>a:not(.nav-cta):hover,.main-nav>a:not(.nav-cta):focus-visible{color:#805c21}}
+@media(max-width:349px){.prompt{font-size:10px;left:2%}}
+
+/* Satu baris tindakan per proyek */
+.section-heading>p:last-child{max-width:49ch;margin-inline:auto;font-size:15px;line-height:1.55}
+.project-grid .project-info{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px}
+.project-grid .project-info h3{flex:1;min-width:0;min-height:0;margin:0;font-size:clamp(17px,1.45vw,22px);line-height:1.25}
+.project-name{display:block;min-height:44px;padding:11px 0}
+.project-name span{color:#886832;font:500 .87em Arial,sans-serif}
+.project-wa{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;color:#10774e}
+.project-wa svg{display:block}
+.project-info a:focus-visible,.project-lightbox:focus-visible{outline:2px solid #176445;outline-offset:-2px}
+@media(hover:hover){
+ .project-name:hover{color:#825e26}
+ .project-wa:hover{background:#e3f4e9;color:#065638}
+}
+@media(prefers-reduced-motion:no-preference){
+ .project-info a{transition:color .18s,background-color .18s}
+}
+@media(max-width:640px){
+ .project-grid .project-info{padding:5px 1px 5px 9px;gap:0}
+ .project-grid .project-info h3{font-size:clamp(14px,3.85vw,18px)}
+ .project-name{padding:5px 0;display:table-cell;height:44px;vertical-align:middle;overflow-wrap:anywhere}
+ .project-name span{align-self:center}
+ .section-heading>p:last-child{font-size:14px}
+}
